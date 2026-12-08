@@ -6,7 +6,7 @@
   --bg: #F1EEEF; --surface: #ffffff; --fg: #202020; --muted: #5d5c63; --line: #D2D2D2;
   --accent: #1A4FD6; --accent-soft: #e4eafa;
   --rail-bg: #202020; --rail-fg: #F1EEEF; --rail-muted: #a9a8ad; --rail-accent: #7f9eff; --rail-line: #303033;
-  --hm0: #e4e1e2; --hm1: #c2cff3; --hm2: #7d9ce9; --hm3: #1A4FD6; --hm4: #232D95;
+  --hm0: #e4e1e2; --hm1: #8fa8ee; --hm2: #5a80e3; --hm3: #1A4FD6; --hm4: #232D95;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "DM Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -17,7 +17,7 @@
   --bg: #202020; --surface: #2a2a2d; --fg: #F1EEEF; --muted: #a9a8ad; --line: #3b3b3f;
   --accent: #7f9eff; --accent-soft: #1f2a58;
   --rail-bg: #161616; --rail-fg: #F1EEEF; --rail-muted: #a9a8ad; --rail-accent: #7f9eff; --rail-line: #303033;
-  --hm0: #333337; --hm1: #1e2c70; --hm2: #232D95; --hm3: #1A4FD6; --hm4: #7f9eff;
+  --hm0: #333337; --hm1: #3a5bd0; --hm2: #5b7ff0; --hm3: #8fa8ff; --hm4: #c6d3ff;
   color-scheme: dark;
 }
 
@@ -122,9 +122,6 @@ main { padding: clamp(1rem, 2.5vw, 2.5rem); width: 100%; min-width: 0; }
 .code-activity { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.6rem; }
 .hm-svg text { font: 10px var(--body); fill: var(--muted); }
 .l0 { fill: var(--hm0); } .l1 { fill: var(--hm1); } .l2 { fill: var(--hm2); } .l3 { fill: var(--hm3); } .l4 { fill: var(--hm4); }
-/* A thin outline on every filled square, for contrast: navy in light mode, white in dark mode. */
-.l1, .l2, .l3, .l4 { stroke: #232D95; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-[data-mode="dark"] .l1, [data-mode="dark"] .l2, [data-mode="dark"] .l3, [data-mode="dark"] .l4 { stroke: #ffffff; }
 .hm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.6rem; font-size: 0.8125rem; color: var(--muted); }
 .hm-note { margin-top: 0.3rem; font-size: 0.75rem; color: var(--muted); }
 .hm-legend { display: inline-flex; align-items: center; gap: 3px; }
