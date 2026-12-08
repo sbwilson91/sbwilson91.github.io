@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t d">
+  <title id="t">How Figure Feed is built each day</title>
+  <desc id="d">Journal feeds and Crossref go into a daily GitHub Action, which keeps research articles, takes a summary sentence from the PubMed abstract, and finds figures through Springer Nature, PubMed Central or a link preview. It writes feed.json, which GitHub Pages serves to the phone app.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5d5c63"/>
+    </marker>
+    <style>
+      text { font-family: "DM Sans", system-ui, sans-serif; fill: #202020; }
+      .h { font-weight: 700; font-size: 15px; }
+      .s { font-size: 12px; fill: #5d5c63; }
+      .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; fill: #1A4FD6; }
+      .box { fill: #fff; stroke: #D2D2D2; stroke-width: 1.5; }
+      .key { fill: #e4eafa; stroke: #1A4FD6; stroke-width: 1.5; }
+      .ln { stroke: #5d5c63; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="800" height="400" rx="14" fill="#F1EEEF"/>
+
+  <!-- sources -->
+  <rect class="box" x="24" y="60" width="160" height="70" rx="10"/>
+  <text class="h" x="40" y="88">Journal feeds</text>
+  <text class="s" x="40" y="108">11 journals, RSS / Atom</text>
+  <rect class="box" x="24" y="150" width="160" height="70" rx="10"/>
+  <text class="h" x="40" y="178">Crossref</text>
+  <text class="s" x="40" y="198">backfill of past weeks</text>
+  <rect class="box" x="24" y="240" width="160" height="70" rx="10"/>
+  <text class="h" x="40" y="268">PubMed</text>
+  <text class="s" x="40" y="288">abstracts, article types</text>
+
+  <!-- action -->
+  <rect class="key" x="240" y="40" width="250" height="290" rx="12"/>
+  <text class="h" x="258" y="68">GitHub Action</text>
+  <text class="m" x="258" y="86">daily · 05:17 UTC</text>
+  <text class="s" x="258" y="116">1  Keep research articles only</text>
+  <text class="m" x="276" y="132">journals.yaml</text>
+  <text class="s" x="258" y="162">2  One-sentence summary</text>
+  <text class="s" x="276" y="178">conclusions or “Here we show…”</text>
+  <text class="s" x="258" y="208">3  Find figures, first that works:</text>
+  <text class="s" x="276" y="226">Springer Nature (CC licence)</text>
+  <text class="s" x="276" y="243">PubMed Central open access</text>
+  <text class="s" x="276" y="260">publisher link preview</text>
+  <text class="s" x="276" y="277">else a text-only card</text>
+  <text class="s" x="258" y="307">4  Re-check for 6 weeks</text>
+
+  <line class="ln" x1="184" y1="95" x2="236" y2="130"/>
+  <line class="ln" x1="184" y1="185" x2="236" y2="185"/>
+  <line class="ln" x1="184" y1="275" x2="236" y2="240"/>
+
+  <!-- output -->
+  <rect class="box" x="546" y="60" width="230" height="70" rx="10"/>
+  <text class="h" x="562" y="88">feed.json + weeks/</text>
+  <text class="s" x="562" y="108">committed to the repo</text>
+  <rect class="box" x="546" y="160" width="230" height="70" rx="10"/>
+  <text class="h" x="562" y="188">GitHub Pages</text>
+  <text class="s" x="562" y="208">static site, no server, no account</text>
+  <rect class="key" x="546" y="260" width="230" height="70" rx="10"/>
+  <text class="h" x="562" y="288">Your phone</text>
+  <text class="s" x="562" y="308">installed web app, saves stay local</text>
+
+  <line class="ln" x1="490" y1="95" x2="542" y2="95"/>
+  <line class="ln" x1="661" y1="130" x2="661" y2="156"/>
+  <line class="ln" x1="661" y1="230" x2="661" y2="256"/>
+
+  <text class="s" x="24" y="372">Images are linked from the publisher or PMC, never copied. Abstracts are fetched each run and never stored.</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "personal-site",
+  "private": true,
+  "type": "module",
+  "description": "Personal website, built with Eleventy and published on GitHub Pages.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "fetch:activity": "node scripts/fetch-activity.mjs",
+    "fetch:metrics": "node scripts/fetch-metrics.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
