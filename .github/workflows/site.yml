@@ -1,5 +1,5 @@
 # Builds the site and publishes it to GitHub Pages, on every push to main, once a day, and when run by hand.
-# Each build fetches the GitHub heatmap and the citation numbers fresh, so the daily run keeps them current.
+# Each build fetches the GitHub heatmap, the citation numbers and the papers' publication months fresh, so the daily run keeps them current.
 # Nothing is committed back: the files in data/ are only a fallback if a fetch fails.
 #
 # Security: no job can write to the repo. "build" has a read-only token; the fetch scripts use Node built-ins
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Fetch heatmap and citation numbers
+      - name: Fetch heatmap, citation numbers and publication months
         env:
           ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -41,6 +41,7 @@ jobs:
         run: |
           node scripts/fetch-activity.mjs
           node scripts/fetch-metrics.mjs --force
+          node scripts/fetch-pubdates.mjs
       - run: npm ci --ignore-scripts
       - run: npm run build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0

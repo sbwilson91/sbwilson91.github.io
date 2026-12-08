@@ -9,6 +9,7 @@ export default function () {
     .map((r, i) => ({
       id: r.id || `paper-${i + 1}`,
       year: r.year,
+      date: (r.date || "").trim(),
       title: r.title,
       authors: r.authors.split(";").map((a) => a.trim()).filter(Boolean),
       venue: r.venue,

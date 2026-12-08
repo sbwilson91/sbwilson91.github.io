@@ -12,7 +12,7 @@ const homeImg = (I, links) => {
 export function render(data) {
   const c = ctx(data), me = c.S.identity.authorAs || [c.S.identity.name];
   const I = c.S.identity, f = c.featured;
-  const n = [c.has.code, c.has.writing, c.has.pubs].filter(Boolean).length; /* lower tiles shown */
+  const n = [c.has.code, c.latest.length > 0, c.has.pubs].filter(Boolean).length; /* lower tiles shown */
   /* Selected papers: marked rows from publications.csv plus marked preprints (selected=yes in preprints.csv), newest first.
      A preprint links to its entry on the Preprints/Blogs page and is labelled as a preprint. */
   const selected = [
@@ -32,11 +32,11 @@ export function render(data) {
         ${metrics(data, c)}
       </section>
 
-      ${c.has.writing ? `<section class="tile t-latest" aria-label="Latest">
+      ${c.latest.length ? `<section class="tile t-latest" aria-label="Latest">
         ${tileHead("Latest", urlOf("writing"), "All")}
-        <ul class="feed-mini">${c.feed.slice(0, 6).map((e) => {
+        <ul class="feed-mini">${c.latest.slice(0, 6).map((e) => {
           const p = c.paper(e.publishedAs);
-          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
+          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${e.kind === "publication" && e.venue ? `<span class="ex muted"><em>${esc(e.venue)}</em></span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
         }).join("")}</ul>
       </section>` : ""}
 

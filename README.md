@@ -9,7 +9,7 @@ Everything you write lives in `content/`. You should never need to touch the oth
 | File | What it holds |
 |---|---|
 | `content/site.js` | Name, role, statement, bio, links, projects, career, highlights, ORCID, GitHub username, patent count |
-| `content/publications.csv` | Peer-reviewed papers. One row per paper; authors separated by `;` |
+| `content/publications.csv` | Peer-reviewed papers. One row per paper; authors separated by `;`. An optional `date` column (YYYY-MM) sets a paper's place in the home page's Latest list |
 | `content/preprints.csv` | Preprints. `published_as` = the `id` of the paper it became |
 | `content/posts/*.md` | Blog posts. The file name becomes the address: `my-post.md` → `/writing/my-post/` |
 | `content/images/` | Your images (Profile picture, figures in posts) |
@@ -41,6 +41,8 @@ The Action (`.github/workflows/site.yml`) rebuilds the site on every push and on
 
 - **GitHub activity heatmap**. Public contributions only, so keep
   **GitHub → Settings → Public profile → "Include private contributions on my profile" OFF**.
+- **Publication months** of your papers, from [Crossref](https://www.crossref.org/) by DOI, to order the
+  home page's Latest list (a `date` you type in the CSV wins).
 - **Citations and h-index**, from [OpenAlex](https://openalex.org/) via your ORCID.
 
 Both fail quietly: if a fetch breaks, the site uses the numbers in `data/`.
