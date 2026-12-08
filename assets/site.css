@@ -149,6 +149,7 @@ main { padding: clamp(1rem, 2.5vw, 2.5rem); width: 100%; min-width: 0; }
 .feed-mini .ttl { grid-column: 1 / -1; color: inherit; text-decoration: none; font-weight: 600; line-height: 1.35; }
 .feed-mini .ttl:hover { color: var(--accent); }
 .feed-mini .ex { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.45; }
+.feed-mini .au { grid-column: 1 / -1; line-height: 1.4; }
 .feed-mini .pub-flag { grid-column: 1 / -1; color: var(--accent); }
 
 .pub-cols { display: grid; }

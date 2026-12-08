@@ -36,7 +36,7 @@ export function render(data) {
         ${tileHead("Latest", urlOf("writing"), "All")}
         <ul class="feed-mini">${c.latest.slice(0, 6).map((e) => {
           const p = c.paper(e.publishedAs);
-          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${e.kind === "publication" && e.venue ? `<span class="ex muted"><em>${esc(e.venue)}</em></span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
+          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.authors?.length ? `<span class="au small muted">${shortAuthorsHTML(e.authors, me)}${e.venue ? ` · <em>${esc(e.venue)}</em>` : ""}</span>` : ""}${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
         }).join("")}</ul>
       </section>` : ""}
 
