@@ -7,7 +7,9 @@
     "start": "eleventy --serve",
     "build": "eleventy",
     "fetch:activity": "node scripts/fetch-activity.mjs",
-    "fetch:metrics": "node scripts/fetch-metrics.mjs"
+    "fetch:metrics": "node scripts/fetch-metrics.mjs",
+    "check:papers": "node scripts/check-papers.mjs papers-report.md",
+    "check:links": "eleventy && node scripts/check-links.mjs links-report.md"
   },
   "license": "MIT",
   "devDependencies": {

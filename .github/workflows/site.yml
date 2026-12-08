@@ -1,10 +1,15 @@
 # Builds the site and publishes it to GitHub Pages, on every push to main, once a day, and when run by hand.
-# Each build fetches the GitHub heatmap, the citation numbers and the papers' publication months fresh, so the daily run keeps them current.
-# Nothing is committed back: the files in data/ are only a fallback if a fetch fails.
+# Each build fetches the GitHub heatmap, the citation numbers and any missing publication months fresh, so the
+# daily run keeps them current. Nothing is committed back.
 #
-# Security: no job can write to the repo. "build" has a read-only token; the fetch scripts use Node built-ins
-# only and run before any npm package is installed, and npm installs with no lifecycle scripts. Only "deploy"
-# can publish to Pages. Actions are pinned to commit SHAs (the version tag is in the comment).
+# If a fetch fails, the site keeps the last good values: the fetched data is published with the site
+# (/data/*.json), and each build starts from that live copy. A failed fetch shows as a warning on the run; if the
+# heatmap or citations have not updated for two days, the "alert" job fails so GitHub emails you.
+#
+# Security: no job can write to the repo. "build" has a read-only token; the data scripts use Node built-ins only
+# and run before any npm package is installed, and npm installs with no lifecycle scripts. Only "deploy" can
+# publish to Pages, and only "keepalive" (scheduled runs) can switch workflows on. Actions are pinned to commit
+# SHAs (the version tag is in the comment); Dependabot proposes updates monthly (.github/dependabot.yml).
 name: site
 
 on:
@@ -25,14 +30,22 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      stale: ${{ steps.health.outputs.stale }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 22
+          node-version: 22   # Node 22 is supported until April 2027; move to 24 before then
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - name: Start from the last good data on the live site
+        run: node scripts/restore-data.mjs "$SITE_URL"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Fetch heatmap, citation numbers and publication months
         env:
           ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
@@ -42,9 +55,11 @@ jobs:
           node scripts/fetch-activity.mjs
           node scripts/fetch-metrics.mjs --force
           node scripts/fetch-pubdates.mjs
+      - id: health
+        name: Check the data is up to date
+        run: node scripts/check-data.mjs
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
@@ -61,3 +76,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+  # Runs after the site is deployed, so stale data never holds up a deploy. Failing is the point: GitHub emails you.
+  alert:
+    needs: [build, deploy]
+    if: ${{ needs.build.outputs.stale == 'true' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error title=Site data not updating::The heatmap or citation numbers have not updated for two days. Open the build job's warnings and the fetch step's log to see why."
+          exit 1
+
+  # GitHub switches off scheduled workflows in a public repo after 60 days with no activity. Nothing is committed
+  # by these workflows, so a quiet spell would stop the daily update. Re-enabling them each day resets that timer.
+  keepalive:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in site.yml checks.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/enable" && echo "kept $wf switched on"
+          done

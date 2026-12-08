@@ -24,7 +24,7 @@ export default {
     facts: [
       ["Now", "EIPOD-LinC Fellow, EMBL Barcelona"],
       ["Based in", "Barcelona, Spain"],
-      ["Works with", "Sharpe & Trivedi Labs (2026 - )"],
+      ["Works with", "James Sharpe & Vikas Trivedi Labs (2026 - )"],
       ["Trained in", "Melissa Little Lab (2015 to 2026)"]
     ],
     /* The picture on the Profile page: a science image, not a portrait. Put the file in content/images/.
@@ -81,7 +81,7 @@ export default {
      kind: Talk, Panel, Award, Nomination, Scholarship, Fellowship, Grant, Dataset, Teaching, Software, or your own word. text is a short note under the title. */
   highlights: [
     /* DRAFT: check the wording before publishing. */
-    { kind: "Fellowship", year: "2026", title: "EIPOD-LinC Postdoctoral Fellowship", text: "Competitive interdisciplinary postdoctoral fellowship at EMBL Barcelona, co-hosted by the Sharpe and Trivedi labs" },
+    { kind: "Fellowship", year: "2026", title: "EIPOD-LinC Postdoctoral Fellowship", text: "Competitive interdisciplinary postdoctoral fellowship at EMBL Barcelona, co-hosted by the James Sharpe and Vikas Trivedi labs" },
     { kind: "Talk", year: "2025", title: "BaCell3D", text: "Selected abstract, oral presentation" },
     { kind: "Talk", year: "2025", title: "International Society for Stem Cell Research (ISSCR)", text: "Selected abstract, oral presentation" },
     { kind: "Talk", year: "2023", title: "Stem Cell Niche", text: "Selected abstract, oral presentation" },

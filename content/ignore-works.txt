@@ -1,0 +1,2 @@
+# Works the weekly paper check should not suggest (see scripts/check-papers.mjs).
+# One DOI or exact title per line. Anything after # is a comment.

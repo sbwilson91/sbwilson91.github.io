@@ -45,7 +45,33 @@ The Action (`.github/workflows/site.yml`) rebuilds the site on every push and on
   home page's Latest list (a `date` you type in the CSV wins).
 - **Citations and h-index**, from [OpenAlex](https://openalex.org/) via your ORCID.
 
-Both fail quietly: if a fetch breaks, the site uses the numbers in `data/`.
+If a fetch fails, the site keeps the last good values: the fetched data is published with the site at
+`/data/*.json`, and each build starts from that live copy (`data/` in the repo is only the first fallback).
+A failed fetch shows as a warning on the run. If the heatmap or citations have not updated for **two days**,
+the run's `alert` job fails and GitHub emails you; the site still deploys.
+
+GitHub switches off scheduled workflows after 60 days without activity in a public repo. The daily run's
+`keepalive` job re-enables both workflows each day so that a quiet spell doesn't stop the updates. If GitHub
+ever emails that a workflow was disabled, re-enable it under **Actions**.
+
+### Weekly checks (`.github/workflows/checks.yml`, Mondays)
+
+Each check keeps one GitHub issue up to date, and closes it when there is nothing to report:
+
+- **New papers to add to the site**: works linked to your ORCID in OpenAlex that are not in
+  `publications.csv` or `preprints.csv`. To stop one being suggested (a dataset, someone else's paper),
+  add its DOI or exact title to `content/ignore-works.txt`.
+- **Broken links on the site**: every link on the built site. Only definite failures count (page not found,
+  DOI that doesn't resolve, host gone); sites that block automated checks are listed but not counted.
+
+Run either by hand from **Actions → checks → Run workflow**, or locally with `npm run check:papers` or
+`npm run check:links` (each writes a `*-report.md`, empty when all is well).
+
+### Updates
+
+Dependabot (`.github/dependabot.yml`) opens a pull request once a month when the GitHub Actions or npm
+packages have updates. Merge it to apply. The build uses Node 22, supported until April 2027: change
+`node-version` in both workflows to 24 before then.
 
 ### Optional secrets (Settings → Secrets and variables → Actions)
 
@@ -53,7 +79,7 @@ Both fail quietly: if a fetch breaks, the site uses the numbers in `data/`.
   built-in token cannot read your contribution calendar.
 - `OPENALEX_API_KEY`: only if OpenAlex starts asking for a key.
 
-To refresh by hand: **Actions → site → Run workflow**.
+To rebuild and refresh by hand: **Actions → site → Run workflow**.
 
 ## Licences
 

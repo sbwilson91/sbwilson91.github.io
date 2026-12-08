@@ -1,0 +1,19 @@
+# Dependabot opens a pull request once a month when the build's GitHub Actions or npm packages have updates.
+# Updates are grouped, so it is at most one pull request for each. Review and merge it like any other change;
+# the site rebuilds when it lands on main.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]

@@ -1,4 +1,4 @@
-/* data/metrics.json is written once a week by the GitHub Action (scripts/fetch-metrics.mjs). */
+/* data/metrics.json is written by the GitHub Action on every build, at least daily (scripts/fetch-metrics.mjs). */
 import { readFileSync, existsSync } from "node:fs";
 export default function () {
   const f = "data/metrics.json";

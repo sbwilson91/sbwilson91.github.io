@@ -2,6 +2,8 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy({ "content/images": "images" });
+  /* The fetched data is published too (at /data/*.json), so the next build can fall back to it if a fetch fails. */
+  eleventyConfig.addPassthroughCopy("data");
   /* Rebuild when the hand-edited content or the fetched data changes. */
   eleventyConfig.addWatchTarget("content/");
   eleventyConfig.addWatchTarget("data/");

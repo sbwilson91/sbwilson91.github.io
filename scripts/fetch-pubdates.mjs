@@ -41,4 +41,6 @@ try {
   console.log(`fetch-pubdates: ${Object.keys(out).length} of ${want.size} dates`);
 } catch (e) {
   console.warn("fetch-pubdates: failed, keeping the old file:", e.message);
+  /* Shows as a warning on the workflow run's summary page. */
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Publication dates fetch failed::${e.message} (the site keeps the last good values)`);
 }

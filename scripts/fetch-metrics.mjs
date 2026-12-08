@@ -1,4 +1,5 @@
-/* Weekly: fetch citation count and h-index from OpenAlex into data/metrics.json.
+/* Fetch citation count and h-index from OpenAlex into data/metrics.json. The Action runs it on every build
+   (at least daily) with --force; run by hand without it, it skips if the file is under 7 days old.
    Looks you up by scholar.orcid (or scholar.openalex) in content/site.js.
    Runs at most once every 7 days unless called with --force or FORCE=1.
    OPENALEX_API_KEY is optional. Fails soft: on any error the old file is kept. */
@@ -28,4 +29,6 @@ try {
   console.log(`fetch-metrics: citations ${out.citations}, h-index ${out.hIndex}`);
 } catch (e) {
   console.warn("fetch-metrics: failed, keeping the old file:", e.message);
+  /* Shows as a warning on the workflow run's summary page. */
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Citations fetch failed::${e.message} (the site keeps the last good values)`);
 }

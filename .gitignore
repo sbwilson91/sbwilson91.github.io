@@ -4,3 +4,4 @@ _site/
 .env
 .env.*
 *.log
+*-report.md

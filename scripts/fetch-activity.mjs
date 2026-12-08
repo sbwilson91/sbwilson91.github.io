@@ -27,4 +27,6 @@ try {
   console.log(`fetch-activity: ${days.length} days written`);
 } catch (e) {
   console.warn("fetch-activity: failed, keeping the old file:", e.message);
+  /* Shows as a warning on the workflow run's summary page. */
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=GitHub activity fetch failed::${e.message} (the site keeps the last good values)`);
 }

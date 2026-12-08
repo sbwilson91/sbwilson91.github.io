@@ -1,0 +1,61 @@
+# Weekly checks that open a GitHub issue when something needs your attention, and close it again when it is fixed:
+#  - papers: works of yours in OpenAlex that are not yet in publications.csv or preprints.csv
+#  - links:  broken links anywhere on the built site
+# Each issue is kept up to date in place (one per check), so you get at most one notification per new problem.
+#
+# Security: read-only access to the code; the token that can write issues is given only to the reporting step,
+# after the checks have run. Actions are pinned to commit SHAs.
+name: checks
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  papers:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Look for new papers in OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node scripts/check-papers.mjs "$RUNNER_TEMP/papers.md"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash scripts/report-issue.sh "New papers to add to the site" "$RUNNER_TEMP/papers.md"
+
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Check every link on the site
+        run: node scripts/check-links.mjs "$RUNNER_TEMP/links.md"
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash scripts/report-issue.sh "Broken links on the site" "$RUNNER_TEMP/links.md"
