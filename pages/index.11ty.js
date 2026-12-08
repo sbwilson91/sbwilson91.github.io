@@ -19,7 +19,7 @@ export function render(data) {
     ...c.pubs.filter((p) => p.selected).map((p) => ({ ...p, href: `/publications/#pub-${p.id}` })),
     ...data.preprints.filter((p) => p.selected).map((p) => ({ ...p, year: String(p.date).slice(0, 4), venue: `${p.venue} (preprint)`, href: `/writing/#${p.id}` }))
   ].sort((a, b) => String(b.year).localeCompare(String(a.year))).slice(0, 5);
-  /* The HTML order (profile, code with its heatmap, latest, papers) is the order on a phone; CSS places them on wider screens.
+  /* The HTML order (profile, latest, code with its heatmap, papers) is the order on a phone; CSS places them on wider screens.
      Without a Code section the heatmap gets its own tile at the end. */
   const body = `<div class="grid${n === 3 ? "" : ` partial n${n}`}">
       <section class="tile t-profile" aria-label="About">
@@ -31,6 +31,14 @@ export function render(data) {
         ${I.bio ? `<p class="home-bio">${esc(I.bio)}</p>` : ""}</div>
         ${metrics(data, c)}
       </section>
+
+      ${c.has.writing ? `<section class="tile t-latest" aria-label="Latest">
+        ${tileHead("Latest", urlOf("writing"), "All")}
+        <ul class="feed-mini">${c.feed.slice(0, 6).map((e) => {
+          const p = c.paper(e.publishedAs);
+          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
+        }).join("")}</ul>
+      </section>` : ""}
 
       ${c.has.code ? `<section class="tile t-code" aria-label="Code">
         ${tileHead("Code", urlOf("code"), "All code")}
@@ -45,14 +53,6 @@ export function render(data) {
           <h3 class="eyebrow">GitHub activity</h3>
           ${heatmap(data.activity, data.build.date)}
         </div>
-      </section>` : ""}
-
-      ${c.has.writing ? `<section class="tile t-latest" aria-label="Latest">
-        ${tileHead("Latest", urlOf("writing"), "All")}
-        <ul class="feed-mini">${c.feed.slice(0, 6).map((e) => {
-          const p = c.paper(e.publishedAs);
-          return `<li>${tag(e.kind)}<span class="date mono">${esc(e.date)}</span><a class="ttl" href="${feedHref(e)}">${esc(e.title)}</a>${e.excerpt ? `<span class="ex muted">${esc(e.excerpt)}</span>` : ""}${p ? `<span class="small pub-flag">Now published in <em>${esc(p.venue)}</em></span>` : ""}</li>`;
-        }).join("")}</ul>
       </section>` : ""}
 
       ${selected.length ? `<section class="tile t-pubs" aria-label="Selected papers">

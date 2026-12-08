@@ -87,7 +87,7 @@ main { padding: clamp(1rem, 2.5vw, 2.5rem); width: 100%; min-width: 0; }
 .tile { min-width: 0; padding: 1.3rem 1.45rem; background: var(--surface); border-radius: var(--radius); display: flex; flex-direction: column; gap: 0.75rem; }
 .tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 /* Wide: profile across the top; Latest, code and papers in three columns. The heatmap sits at the foot of the Code tile.
-   The HTML order (profile, code, latest, papers) is the order on a phone. */
+   The HTML order (profile, latest, code, papers) is the order on a phone. */
 .grid { grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas: "prof prof prof" "lat code pubs"; grid-template-rows: auto 1fr; }
 .t-profile { grid-area: prof; } .t-activity { grid-area: hm; } .t-code { grid-area: code; }
