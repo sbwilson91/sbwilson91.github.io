@@ -117,6 +117,8 @@ main { padding: clamp(1rem, 2.5vw, 2.5rem); width: 100%; min-width: 0; }
 .code-activity { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.6rem; }
 .hm-svg text { font: 10px var(--body); fill: var(--muted); }
 .l0 { fill: var(--hm0); } .l1 { fill: var(--hm1); } .l2 { fill: var(--hm2); } .l3 { fill: var(--hm3); } .l4 { fill: var(--hm4); }
+/* A thin white outline on every filled square, for contrast between neighbours. */
+.l1, .l2, .l3, .l4 { stroke: #ffffff; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .hm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.6rem; font-size: 0.8125rem; color: var(--muted); }
 .hm-legend { display: inline-flex; align-items: center; gap: 3px; }
 .hm-key { width: 11px; height: 11px; }
