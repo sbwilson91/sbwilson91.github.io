@@ -1,2 +1,6 @@
 # Works the weekly paper check should not suggest (see scripts/check-papers.mjs).
 # One DOI or exact title per line. Anything after # is a comment.
+10.1681/asn.2026cbyte5s8   # Kidney Week 2026 conference abstract, not a paper
+10.5281/zenodo.21294162    # not mine
+10.1046/j.1365-2958.2003.03478.x   # not mine
+Control of messenger RNA stability in Saccharomyces cerevisiae.   # not mine (2001 thesis, no DOI)
