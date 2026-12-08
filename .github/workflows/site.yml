@@ -75,6 +75,8 @@ jobs:
 
   deploy:
     needs: build
+    # Without this, a skipped "refresh" (every push) would also skip deploy, since skips pass down the chain.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
