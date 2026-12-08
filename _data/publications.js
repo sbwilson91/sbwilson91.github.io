@@ -8,7 +8,8 @@ export default function () {
     .filter((r) => r.title)
     .map((r, i) => ({
       id: r.id || `paper-${i + 1}`,
-      year: r.year,
+      /* The year shown is the year of first (online) publication: taken from `date` when it is filled in. */
+      year: /^\d{4}-/.test((r.date || "").trim()) ? r.date.trim().slice(0, 4) : r.year,
       date: (r.date || "").trim(),
       title: r.title,
       authors: r.authors.split(";").map((a) => a.trim()).filter(Boolean),

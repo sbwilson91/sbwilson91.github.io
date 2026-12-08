@@ -1,6 +1,6 @@
 /* Fetch the publication month of each paper in content/publications.csv from Crossref, by DOI, into
    data/pubdates.json, so the home page's Latest list can put papers in month order.
-   Runs in the GitHub Action. A paper's date is used only if its year matches the year in the CSV.
+   Runs in the GitHub Action. It takes the earliest date Crossref gives (usually the online version).
    A `date` column in the CSV (YYYY-MM or YYYY-MM-DD) overrides this. Fails soft: on any error the old file is kept. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseCSV } from "../lib/csv.js";
@@ -31,9 +31,9 @@ try {
     for (const it of items) {
       const doi = String(it.DOI).toLowerCase(), year = want.get(doi);
       if (!year) continue;
-      /* Online first, then print, then "issued"; the first one in the CSV's year that has a month wins. */
+      /* The earliest date with at least a month: usually the online version, which can be a year before print. */
       const d = ["published-online", "published-print", "issued"].map((k) => fmt(it[k]?.["date-parts"]?.[0]))
-        .find((s) => s.startsWith(year + "-"));
+        .filter((s) => s.length >= 7).sort((a, b) => (a + "-01").slice(0, 10).localeCompare((b + "-01").slice(0, 10)))[0];
       if (d) out[doi] = d;
     }
   }
