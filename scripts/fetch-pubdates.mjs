@@ -10,7 +10,8 @@ const rows = parseCSV(readFileSync("content/publications.csv", "utf8")).filter((
 const want = new Map();
 for (const r of rows) {
   const doi = (r.doi || "").replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim().toLowerCase();
-  if (doi && !/x{3,}/i.test(doi) && /^\d{4}$/.test(String(r.year).trim())) want.set(doi, String(r.year).trim());
+  /* Only real DOIs ("10.xxxx/..."): Crossref rejects the whole request if one entry is a handle or other link. */
+  if (/^10\.\d{4,}\//.test(doi) && /^\d{4}$/.test(String(r.year).trim())) want.set(doi, String(r.year).trim());
 }
 if (!want.size) { console.log("fetch-pubdates: no DOIs, skipping"); process.exit(0); }
 

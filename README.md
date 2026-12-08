@@ -9,7 +9,7 @@ Everything you write lives in `content/`. You should never need to touch the oth
 | File | What it holds |
 |---|---|
 | `content/site.js` | Name, role, statement, bio, links, projects, career, highlights, ORCID, GitHub username, patent count |
-| `content/publications.csv` | Peer-reviewed papers. One row per paper; authors separated by `;`. An optional `date` column (YYYY-MM) sets a paper's place in the home page's Latest list |
+| `content/publications.csv` | Peer-reviewed papers. One row per paper; authors separated by `;`. `date` is the day the paper was first published (online, YYYY-MM-DD); it orders the home page's Latest list. Leave it blank and the Action looks up the month |
 | `content/preprints.csv` | Preprints. `published_as` = the `id` of the paper it became |
 | `content/posts/*.md` | Blog posts. The file name becomes the address: `my-post.md` → `/writing/my-post/` |
 | `content/images/` | Your images (Profile picture, figures in posts) |
