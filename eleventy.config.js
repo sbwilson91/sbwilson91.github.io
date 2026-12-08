@@ -8,7 +8,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("content/");
   eleventyConfig.addWatchTarget("data/");
   eleventyConfig.addWatchTarget("lib/");
-  for (const p of ["README.md", "LICENSE", "LICENSE-CONTENT.md", "data/**", "scripts/**", "lib/**", "_site/**"]) eleventyConfig.ignores.add(p);
+  for (const p of ["README.md", "HOW_TO_USE.md", "LICENSE", "LICENSE-CONTENT.md", "data/**", "scripts/**", "lib/**", "_site/**"]) eleventyConfig.ignores.add(p);
 }
 
 export const config = {

@@ -1,86 +1,42 @@
-# Personal site
+# sbwilson91.github.io
 
-Static site built with [Eleventy](https://www.11ty.dev/) and published on GitHub Pages by a GitHub Action.
+Source for the personal research site of Sean B. Wilson: **[sbwilson91.github.io](https://sbwilson91.github.io)**
 
-## What to edit
+My work utilises stem cell (iPSC) technologies, developmental biology, bioinformatics and engineering to
+advance organoid models, primarily focussed on making a better kidney organoid.
 
-Everything you write lives in `content/`. You should never need to touch the other folders.
+## What's on the site
 
-| File | What it holds |
+- **Home**: an overview of recent papers, preprints and posts, featured code, and a GitHub activity heatmap
+- **Profile**: background, positions, talks and awards
+- **Career**: a timeline of positions with each year's papers and preprints placed on it
+- **Code**: selected software and analysis repositories
+- **Publications**: peer-reviewed papers, with citation count and h-index
+- **Preprints/Blogs**: preprints, linked to the papers they became, and occasional posts (both also in an Atom feed)
+
+## How it's built
+
+A static site generated with [Eleventy](https://www.11ty.dev/) and hosted on GitHub Pages. All pages are
+rendered at build time; small scripts add the light/dark switch, the preprints/posts filter and the career
+chart. There is no tracking, analytics or cookies, and fonts are served from the site itself.
+
+The site is rebuilt by GitHub Actions on every change and once a day. Each build pulls in:
+
+| Data | Source |
 |---|---|
-| `content/site.js` | Name, role, statement, bio, links, projects, career, highlights, ORCID, GitHub username, patent count |
-| `content/publications.csv` | Peer-reviewed papers. One row per paper; authors separated by `;`. `date` is the day the paper was first published (online, YYYY-MM-DD); it orders the home page's Latest list. Leave it blank and the Action looks up the month |
-| `content/preprints.csv` | Preprints. `published_as` = the `id` of the paper it became |
-| `content/posts/*.md` | Blog posts. The file name becomes the address: `my-post.md` → `/writing/my-post/` |
-| `content/images/` | Your images (Profile picture, figures in posts) |
+| Contribution heatmap | Public GitHub activity, via the GitHub API |
+| Citation count and h-index | [OpenAlex](https://openalex.org/), via ORCID |
+| Publication dates | [Crossref](https://www.crossref.org/), by DOI |
 
-Placeholder text says what belongs in each slot. An empty list hides its section and tab.
+Papers, preprints, career and other content are kept as plain CSV and JavaScript files in `content/`.
+The heatmap shows public contributions only.
 
-A post needs `title`, `date` (YYYY-MM-DD) and a one-line `excerpt` at the top. `draft: true` keeps it off the
-site, but **the file can still be read in the public repo**, so keep real drafts elsewhere.
+Weekly automated checks look for broken links and for new papers not yet listed, and Dependabot keeps the build's
+dependencies up to date.
 
-`data/` holds fallback heatmap and citation numbers, used only if the Action's fetch fails. You don't need to edit it.
+## Reuse
 
-## Run it locally
+You're welcome to borrow the code for your own site.
 
-```sh
-npm install
-npm start          # http://localhost:8080, reloads as you edit
-npm run build      # writes the site to _site/
-```
-
-## Put it online
-
-1. Create a public repo named `<your-username>.github.io` and push this folder to its `main` branch.
-2. In the repo: **Settings → Pages → Source: GitHub Actions**.
-3. In `content/site.js` set `url` to `https://<your-username>.github.io` and fill in `github.username`
-   and `scholar.orcid`.
-4. Push. The site appears at that address within a minute or two.
-
-The Action (`.github/workflows/site.yml`) rebuilds the site on every push and once a day. Each build fetches:
-
-- **GitHub activity heatmap**. Public contributions only, so keep
-  **GitHub → Settings → Public profile → "Include private contributions on my profile" OFF**.
-- **Publication months** of your papers, from [Crossref](https://www.crossref.org/) by DOI, to order the
-  home page's Latest list (a `date` you type in the CSV wins).
-- **Citations and h-index**, from [OpenAlex](https://openalex.org/) via your ORCID.
-
-If a fetch fails, the site keeps the last good values: the fetched data is published with the site at
-`/data/*.json`, and each build starts from that live copy (`data/` in the repo is only the first fallback).
-A failed fetch shows as a warning on the run. If the heatmap or citations have not updated for **two days**,
-the run's `alert` job fails and GitHub emails you; the site still deploys.
-
-GitHub switches off scheduled workflows after 60 days without activity in a public repo. The daily run's
-`keepalive` job re-enables both workflows each day so that a quiet spell doesn't stop the updates. If GitHub
-ever emails that a workflow was disabled, re-enable it under **Actions**.
-
-### Weekly checks (`.github/workflows/checks.yml`, Mondays)
-
-Each check keeps one GitHub issue up to date, and closes it when there is nothing to report:
-
-- **New papers to add to the site**: works linked to your ORCID in OpenAlex that are not in
-  `publications.csv` or `preprints.csv`. To stop one being suggested (a dataset, someone else's paper),
-  add its DOI or exact title to `content/ignore-works.txt`.
-- **Broken links on the site**: every link on the built site. Only definite failures count (page not found,
-  DOI that doesn't resolve, host gone); sites that block automated checks are listed but not counted.
-
-Run either by hand from **Actions → checks → Run workflow**, or locally with `npm run check:papers` or
-`npm run check:links` (each writes a `*-report.md`, empty when all is well).
-
-### Updates
-
-Dependabot (`.github/dependabot.yml`) opens a pull request once a month when the GitHub Actions or npm
-packages have updates. Merge it to apply. The build uses Node 22, supported until April 2027: change
-`node-version` in both workflows to 24 before then.
-
-### Optional secrets (Settings → Secrets and variables → Actions)
-
-- `ACTIVITY_TOKEN`: a fine-grained personal access token with no extra permissions. Only needed if the
-  built-in token cannot read your contribution calendar.
-- `OPENALEX_API_KEY`: only if OpenAlex starts asking for a key.
-
-To rebuild and refresh by hand: **Actions → site → Run workflow**.
-
-## Licences
-
-Code: MIT (`LICENSE`). Posts: CC BY 4.0 (`LICENSE-CONTENT.md`).
+- **Code**: MIT licence (`LICENSE`)
+- **Posts** in `content/posts/`: CC BY 4.0 (`LICENSE-CONTENT.md`)
