@@ -1,12 +1,10 @@
-# Builds the site and publishes it to GitHub Pages.
-#  - on every push to main: build and deploy
-#  - once a day (and when run by hand): refresh the heatmap (daily) and the
-#    citation numbers (weekly, the script checks), commit them, then deploy
+# Builds the site and publishes it to GitHub Pages, on every push to main, once a day, and when run by hand.
+# Each build fetches the GitHub heatmap and the citation numbers fresh, so the daily run keeps them current.
+# Nothing is committed back: the files in data/ are only a fallback if a fetch fails.
 #
-# Security: each job gets only the permissions it needs. Only "refresh" can write to the repo, and it runs no
-# third-party npm code (the fetch scripts use Node built-ins only). "build" installs npm packages with a read-only
-# token and no lifecycle scripts. Only "deploy" can publish to Pages. Actions are pinned to commit SHAs
-# (the version tag is in the comment; Dependabot or a manual bump can update them).
+# Security: no job can write to the repo. "build" has a read-only token; the fetch scripts use Node built-ins
+# only and run before any npm package is installed, and npm installs with no lifecycle scripts. Only "deploy"
+# can publish to Pages. Actions are pinned to commit SHAs (the version tag is in the comment).
 name: site
 
 on:
@@ -23,49 +21,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  refresh:
-    if: github.event_name != 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      - name: Refresh activity and metrics
-        env:
-          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: |
-          node scripts/fetch-activity.mjs
-          node scripts/fetch-metrics.mjs
-      - name: Commit refreshed data
-        run: |
-          if [ -n "$(git status --porcelain data/)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/
-            git commit -m "Update activity and metrics"
-            git push
-          fi
-
   build:
-    needs: refresh
-    if: ${{ !cancelled() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ github.ref_name }}   # the branch head, so a data commit made by "refresh" is included
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
+      - name: Fetch heatmap and citation numbers
+        env:
+          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          node scripts/fetch-activity.mjs
+          node scripts/fetch-metrics.mjs --force
       - run: npm ci --ignore-scripts
       - run: npm run build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
@@ -75,8 +50,6 @@ jobs:
 
   deploy:
     needs: build
-    # Without this, a skipped "refresh" (every push) would also skip deploy, since skips pass down the chain.
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

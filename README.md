@@ -19,7 +19,7 @@ Placeholder text says what belongs in each slot. An empty list hides its section
 A post needs `title`, `date` (YYYY-MM-DD) and a one-line `excerpt` at the top. `draft: true` keeps it off the
 site, but **the file can still be read in the public repo**, so keep real drafts elsewhere.
 
-`data/` is written by the Action (heatmap and citation numbers). Do not edit it by hand.
+`data/` holds fallback heatmap and citation numbers, used only if the Action's fetch fails. You don't need to edit it.
 
 ## Run it locally
 
@@ -37,13 +37,13 @@ npm run build      # writes the site to _site/
    and `scholar.orcid`.
 4. Push. The site appears at that address within a minute or two.
 
-The Action (`.github/workflows/site.yml`) runs on every push, and once a day it refreshes:
+The Action (`.github/workflows/site.yml`) rebuilds the site on every push and once a day. Each build fetches:
 
-- **GitHub activity heatmap**, daily. Public contributions only, so keep
+- **GitHub activity heatmap**. Public contributions only, so keep
   **GitHub → Settings → Public profile → "Include private contributions on my profile" OFF**.
-- **Citations and h-index**, weekly, from [OpenAlex](https://openalex.org/) via your ORCID.
+- **Citations and h-index**, from [OpenAlex](https://openalex.org/) via your ORCID.
 
-Both fail quietly: if a fetch breaks, the site keeps the last numbers.
+Both fail quietly: if a fetch breaks, the site uses the numbers in `data/`.
 
 ### Optional secrets (Settings → Secrets and variables → Actions)
 
